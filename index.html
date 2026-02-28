@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ELIJAH PROXY - Working Web Proxy</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚀</text></svg>" type="image/svg+xml">
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="browser-container">
+        <!-- Tab Bar -->
+        <div class="tab-bar">
+            <div class="tab active" data-tab-id="1">
+                <span class="tab-name">New Tab</span>
+                <i class="fas fa-times close-tab"></i>
+            </div>
+            <div class="add-tab" id="add-tab" title="Add new tab">
+                <i class="fas fa-plus"></i>
+            </div>
+        </div>
+
+        <!-- Browser Bar -->
+        <div class="browser-bar">
+            <button class="nav-btn" id="back-btn" title="Go back">
+                <i class="fas fa-arrow-left"></i>
+            </button>
+            <button class="nav-btn" id="forward-btn" title="Go forward">
+                <i class="fas fa-arrow-right"></i>
+            </button>
+            <button class="nav-btn" id="reload-btn" title="Reload page">
+                <i class="fas fa-redo"></i>
+            </button>
+            <button class="nav-btn" id="home-btn" title="Go home">
+                <i class="fas fa-home"></i>
+            </button>
+            
+            <div class="url-bar">
+                <i class="fas fa-lock lock-icon"></i>
+                <input type="text" id="url-input" placeholder="Search or enter URL..." value="elijah://start">
+                <button class="go-btn" id="go-btn">
+                    <i class="fas fa-arrow-right"></i>
+                </button>
+            </div>
+
+            <button class="nav-btn" id="settings-btn" title="Settings">
+                <i class="fas fa-cog"></i>
+            </button>
+            <button class="nav-btn" id="menu-btn" title="Menu">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+
+        <!-- Content Area -->
+        <div class="content-area">
+            <div class="tab-content active" data-tab-id="1">
+                <iframe id="iframe-1" class="proxy-frame" src="" frameborder="0"></iframe>
+                <div class="start-page" id="start-page-1">
+                    <div class="start-content">
+                        <h1 class="title">ELIJAH PROXY</h1>
+                        <p class="subtitle">Unblock the internet with our powerful web proxy</p>
+                        
+                        <div class="search-box">
+                            <input type="text" placeholder="Search Google or enter a URL..." id="start-search">
+                            <button id="start-search-btn">
+                                <i class="fas fa-search"></i>
+                            </button>
+                        </div>
+
+                        <div class="quick-sites">
+                            <div class="site-card" data-url="https://youtube.com">
+                                <i class="fab fa-youtube"></i>
+                                <span>YouTube</span>
+                            </div>
+                            <div class="site-card" data-url="https://discord.com">
+                                <i class="fab fa-discord"></i>
+                                <span>Discord</span>
+                            </div>
+                            <div class="site-card" data-url="https://tiktok.com">
+                                <i class="fab fa-tiktok"></i>
+                                <span>TikTok</span>
+                            </div>
+                            <div class="site-card" data-url="https://twitter.com">
+                                <i class="fab fa-twitter"></i>
+                                <span>Twitter</span>
+                            </div>
+                            <div class="site-card" data-url="https://instagram.com">
+                                <i class="fab fa-instagram"></i>
+                                <span>Instagram</span>
+                            </div>
+                            <div class="site-card" data-url="https://facebook.com">
+                                <i class="fab fa-facebook"></i>
+                                <span>Facebook</span>
+                            </div>
+                            <div class="site-card" data-url="https://github.com">
+                                <i class="fab fa-github"></i>
+                                <span>GitHub</span>
+                            </div>
+                            <div class="site-card" data-url="https://reddit.com">
+                                <i class="fab fa-reddit"></i>
+                                <span>Reddit</span>
+                            </div>
+                        </div>
+
+                        <div class="proxy-methods">
+                            <h3>Proxy Methods</h3>
+                            <div class="method-options">
+                                <label class="method-option">
+                                    <input type="radio" name="proxy-method" value="cors" checked>
+                                    <span>CORS Proxy</span>
+                                </label>
+                                <label class="method-option">
+                                    <input type="radio" name="proxy-method" value="iframe">
+                                    <span>Direct</span>
+                                </label>
+                                <label class="method-option">
+                                    <input type="radio" name="proxy-method" value="textise">
+                                    <span>Textise</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Settings Modal -->
+    <div class="modal" id="settings-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Settings</h2>
+                <i class="fas fa-times close-modal" id="close-settings"></i>
+            </div>
+            <div class="modal-body">
+                <div class="setting-group">
+                    <h3>Proxy Settings</h3>
+                    <label class="setting-item">
+                        <span>Auto-hide UI</span>
+                        <input type="checkbox" id="auto-hide">
+                    </label>
+                    <label class="setting-item">
+                        <span>Block Ads</span>
+                        <input type="checkbox" id="block-ads">
+                    </label>
+                    <label class="setting-item">
+                        <span>Allow Cookies</span>
+                        <input type="checkbox" id="allow-cookies" checked>
+                    </label>
+                </div>
+
+                <div class="setting-group">
+                    <h3>Appearance</h3>
+                    <label class="setting-item">
+                        <span>Dark Mode</span>
+                        <input type="checkbox" id="dark-mode" checked>
+                    </label>
+                    <label class="setting-item">
+                        <span>Show Tab Bar</span>
+                        <input type="checkbox" id="show-tabs" checked>
+                    </label>
+                </div>
+
+                <div class="setting-group">
+                    <h3>Privacy</h3>
+                    <label class="setting-item">
+                        <span>Clear History on Exit</span>
+                        <input type="checkbox" id="clear-history">
+                    </label>
+                    <label class="setting-item">
+                        <span>Incognito Mode</span>
+                        <input type="checkbox" id="incognito">
+                    </label>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
